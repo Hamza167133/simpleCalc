@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<title>Simple Calculator</title>
+	<style>
+		* {
+			margin: 0;
+			padding: 0;
+			box-sizing: border-box;
+		}
+		body {
+			font-family: Arial, sans-serif;
+			color: white;
+			background: linear-gradient(to left, #1e3c72, #2a5298);
+			height: 100vh;
+			display: flex;
+			justify-content: center;
+			align-items: center;
+		}
+		#CalculatorBox {
+			background-color: white;
+			width: 400px;
+			padding: 20px 30px;
+			border-radius: 20px;
+			box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+			color: #333;
+		}
+		h1 {
+			color: #2a5298;
+			font-size: 24px;
+			font-weight: bold;
+			text-align: center;
+			margin-bottom: 20px;
+		}
+		input {
+			background-color: white;
+			border: 1px solid #ccc;
+			border-radius: 8px;
+			padding: 10px;
+			width: 100%;
+			margin: 10px 0;
+			font-size: 16px;
+		}
+		.button-group {
+			display: flex;
+			justify-content: space-between;
+			margin-top: 15px;
+		}
+		button {
+			flex: 1;
+			margin: 0 5px;
+			padding: 12px;
+			font-size: 16px;
+			border: none;
+			border-radius: 8px;
+			cursor: pointer;
+			color: white;
+			background: #2a5298;
+			transition: 0.3s;
+		}
+		button:hover {
+			background: #1e3c72;
+		}
+		#result {
+			margin-top: 20px;
+			font-size: 18px;
+			font-weight: bold;
+			text-align: center;
+			color: #1e3c72;
+		}
+	</style>
+</head>
+<body>
+	<div id="CalculatorBox">
+		<h1>Calculator</h1>
+		<input type="number" id="num1" placeholder="Enter first number">
+		<input type="number" id="num2" placeholder="Enter second number">
+		<div class="button-group">
+			<button id="add">Add</button>
+			<button id="sub">Subtract</button>
+		</div>
+		<div id="result">Result will show here</div>
+	</div>
+	<script>
+		let num1 = document.getElementById('num1');
+		let num2 = document.getElementById('num2');
+		let add = document.getElementById('add');
+		let sub = document.getElementById('sub');
+		let result = document.getElementById('result');
+
+		add.addEventListener('click', function(){
+			let combine = parseInt(num1.value) + parseInt(num2.value);
+			result.innerHTML = combine;			
+		});
+		sub.addEventListener('click', function(){
+			let mi = parseInt(num1.value) - parseInt(num2.value);
+			result.innerHTML = mi;			
+		});
+	</script>
+</body>
+</html>
